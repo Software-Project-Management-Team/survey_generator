@@ -1,0 +1,25 @@
+# RAG 检索引擎配置
+# 此文件可被 shared/config.py 热加载，无需重启服务
+
+retriever:
+  # 分块参数
+  chunk_size: 512          # 目标块大小（token 数）
+  chunk_overlap: 51        # 重叠 token 数（约 10%）
+
+  # 检索参数
+  top_k: 5                 # 默认返回结果数量
+  bm25_weight: 0.4         # BM25 检索权重（RRF 融合）
+  vector_weight: 0.6       # 向量检索权重（RRF 融合）
+
+  # Reranker（可选，需要额外模型）
+  use_reranker: false
+  reranker_model: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  reranker_top_k: 20       # Reranker 精排前的候选数量
+
+embedding:
+  model: "all-MiniLM-L6-v2"   # 本地嵌入模型（384 维）
+  device: "cpu"                 # 可改为 "cuda" 使用 GPU
+
+chroma:
+  collection_name: "survey_papers"
+  persist_directory: "data/chroma_db"

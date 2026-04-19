@@ -1,0 +1,5 @@
+# data 目录说明
+# pdfs/     - PDF 文件缓存，已在 .gitignore 中排除
+# *.db      - SQLite 元数据库，已在 .gitignore 中排除
+# chroma_db/ - ChromaDB 向量库，已在 .gitignore 中排除
+# 此 .gitkeep 文件用于保留空目录结构到 Git 仓库
